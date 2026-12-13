@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CasinoMiami | Premium Gaming</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">CASINO<span class="text-gradient">MIAMI</span></div>
+    <nav class="nav">
+      <a href="index.html" class="active">Casino</a>
+      <a href="sports.html">Sports</a>
+      <a href="index.html">In-Play</a>
+      <a href="index.html">Promotions</a>
+      <a href="index.html">VIP</a>
+      <a href="index.html">Support</a>
+    </nav>
+    <div id="authArea" style="display:flex;align-items:center"></div>
+  </header>
+
+  <main>
+    <!-- Hero Promotion -->
+    <section class="glass" style="margin:40px;padding:60px;text-align:center">
+      <h1 class="text-gradient" style="font-size:3rem;margin-bottom:16px">Welcome Offer</h1>
+      <p style="font-size:1.25rem;margin-bottom:12px">Get 50% back if your bet doesn't land — up to 500 Stars!</p>
+      
+      <!-- Promo disabled alert -->
+      <div class="alert alert-warn" style="max-width:640px;margin:0 auto 24px">
+        Promotion is not active. Claim is disabled until terms and claim backend are approved.
+      </div>
+      
+      <button class="btn btn-primary" disabled title="Promotion not active">Claim Offer</button>
+    </section>
+
+    <!-- Casino Grid (Provider Blocked) -->
+    <section style="padding:0 40px;margin-bottom:60px">
+      <h2 class="text-gradient" style="margin-bottom:8px">Casino</h2>
+      <div class="alert alert-warn">
+        Casino provider is not configured. Game cards below are illustrative only and cannot be launched.
+      </div>
+      
+      <div class="game-grid">
+        <!-- Game 1 -->
+        <div class="game-card">
+          <div class="badge-blocked">PROVIDER UNAVAILABLE</div>
+          <div class="thumb"></div>
+          <div class="info">
+            <div class="title">Roulette 1</div>
+            <div class="provider">Live Casino</div>
+          </div>
+        </div>
+        <!-- Game 2 -->
+        <div class="game-card">
+          <div class="badge-blocked">PROVIDER UNAVAILABLE</div>
+          <div class="thumb"></div>
+          <div class="info">
+            <div class="title">Gates of Olympus</div>
+            <div class="provider">Slots</div>
+          </div>
+        </div>
+        <!-- Game 3 -->
+        <div class="game-card">
+          <div class="badge-blocked">PROVIDER UNAVAILABLE</div>
+          <div class="thumb"></div>
+          <div class="info">
+            <div class="title">Aviator</div>
+            <div class="provider">Crash</div>
+          </div>
+        </div>
+        <!-- Game 4 -->
+        <div class="game-card">
+          <div class="badge-blocked">PROVIDER UNAVAILABLE</div>
+          <div class="thumb"></div>
+          <div class="info">
+            <div class="title">Blackjack</div>
+            <div class="provider">Live Casino</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Support Widget -->
+  <div class="support">
+    <button class="support-btn" onclick="toggleSupport()" aria-label="Support">?</button>
+    <div class="support-menu glass" id="supportMenu">
+      <h3 style="color:var(--cyan);margin-bottom:12px">Support · Danny</h3>
+      <a href="https://t.me/dannyisnowdylan" target="_blank" rel="noopener" class="btn btn-outline" style="display:block;margin-bottom:10px;text-align:center;text-decoration:none">Telegram</a>
+      <a href="https://wa.me/27633629043" target="_blank" rel="noopener" class="btn btn-outline" style="display:block;margin-bottom:10px;text-align:center;text-decoration:none">WhatsApp 1</a>
+      <a href="https://wa.me/2349133197335" target="_blank" rel="noopener" class="btn btn-outline" style="display:block;text-align:center;text-decoration:none">WhatsApp 2</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
