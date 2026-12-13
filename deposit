@@ -1,0 +1,22 @@
+<h2 class="text-gradient" style="margin-top:40px">Deposit</h2>
+<form id="depForm" enctype="multipart/form-data" class="glass" style="margin-top:16px;display:grid;gap:12px;padding:24px">
+  <input name="stars" type="number" min="100" max="50000" placeholder="Stars (100-50000)" required
+    style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+  <input name="reference" placeholder="Payment reference (from your transfer)" required
+    style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+  <input name="proof" type="file" accept="image/*" required
+    style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+  <button class="btn btn-primary" type="submit">Submit Deposit</button>
+  <div id="depMsg" style="color:var(--muted);font-size:14px"></div>
+</form>
+<script>
+document.getElementById('depForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const r = await fetch('/api/wallet/deposit', { method:'POST', body: fd, credentials:'include' });
+  const data = await r.json();
+  document.getElementById('depMsg').textContent = r.ok
+    ? `Submitted. Deposit ID ${data.deposit.id}. Pending admin review.`
+    : (data.error || 'Failed');
+});
+</script>
