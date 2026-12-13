@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — CasinoMiami</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">CASINO<span class="text-gradient">MIAMI</span></div>
+  <div style="color:var(--muted)">Admin Console</div>
+</header>
+<main style="padding:40px">
+  <h2 class="text-gradient">Deposits</h2>
+  <div class="glass" style="margin-top:16px;overflow:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr style="border-bottom:1px solid var(--line);text-align:left">
+        <th style="padding:10px">User</th><th style="padding:10px">Stars</th><th style="padding:10px">Fiat</th>
+        <th style="padding:10px">Ref</th><th style="padding:10px">Proof</th><th style="padding:10px">Actions</th>
+      </tr></thead>
+      <tbody id="deps"></tbody>
+    </table>
+  </div>
+
+  <h2 class="text-gradient" style="margin-top:40px">Withdrawals</h2>
+  <div class="glass" style="margin-top:16px;overflow:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr style="border-bottom:1px solid var(--line);text-align:left">
+        <th style="padding:10px">User</th><th style="padding:10px">Stars</th><th style="padding:10px">Method</th>
+        <th style="padding:10px">Details</th><th style="padding:10px">Status</th><th style="padding:10px">Actions</th>
+      </tr></thead>
+      <tbody id="wds"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+async function api(p, o={}) {
+  const r = await fetch(p, { credentials:'include', ...o });
+  return { ok:r.ok, data: await r.json().catch(()=>({})) };
+}
+async function loadDeposits() {
+  const { ok, data } = await api('/api/admin/deposits?status=pending');
+  if (!ok) return;
+  document.getElementById('deps').innerHTML = data.deposits.map(d => `
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:10px">${d.username} (${d.email})</td>
+      <td style="padding:10px">${d.stars_amount}</td>
+      <td style="padding:10px">${d.fiat_amount} ${d.currency}</td>
+      <td style="padding:10px;font-family:monospace;font-size:12px">${d.payment_reference}</td>
+      <td style="padding:10px">${d.proof_url ? `<a href="/uploads/${d.proof_url}" target="_blank" style="color:var(--cyan)">View</a>` : '—'}</td>
+      <td style="padding:10px">
+        <button class="btn btn-primary" style="padding:6px 10px;font-size:12px" onclick="approveDep('${d.id}')">Approve</button>
+        <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;margin-left:6px" onclick="rejectDep('${d.id}')">Reject</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No pending deposits</td></tr>';
+}
+async function loadWithdrawals() {
+  const { ok, data } = await api('/api/admin/withdrawals?status=pending');
+  if (!ok) return;
+  document.getElementById('wds').innerHTML = data.withdrawals.map(w => `
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:10px">${w.username} (${w.email})</td>
+      <td style="padding:10px">${w.stars_amount}</td>
+      <td style="padding:10px">${w.payout_method}</td>
+      <td style="padding:10px;font-family:monospace;font-size:12px">${JSON.stringify(w.payout_details)}</td>
+      <td style="padding:10px">${w.status}</td>
+      <td style="padding:10px">
+        <button class="btn btn-primary" style="padding:6px 10px;font-size:12px" onclick="startW('${w.id}')">Start</button>
+        <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;margin-left:6px" onclick="rejectW('${w.id}')">Reject</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No pending withdrawals</td></tr>';
+}
+async function approveDep(id) {
+  const r = await api(`/api/admin/deposits/${id}/approve`, { method:'POST' });
+  if (!r.ok) alert(JSON.stringify(r.data)); loadDeposits();
+}
+async function rejectDep(id) {
+  const reason = prompt('Rejection reason:'); if (!reason) return;
+  const r = await api(`/api/admin/deposits/${id}/reject`, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({reason})
+  });
+  if (!r.ok) alert(JSON.stringify(r.data)); loadDeposits();
+}
+async function startW(id) {
+  const r = await api(`/api/admin/withdrawals/${id}/start`, { method:'POST' });
+  if (!r.ok) alert(JSON.stringify(r.data)); loadWithdrawals();
+}
+async function rejectW(id) {
+  const reason = prompt('Rejection reason:'); if (!reason) return;
+  const r = await api(`/api/admin/withdrawals/${id}/reject`, {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({reason})
+  });
+  if (!r.ok) alert(JSON.stringify(r.data)); loadWithdrawals();
+}
+loadDeposits(); loadWithdrawals();
+</script>
+</body>
+</html>
