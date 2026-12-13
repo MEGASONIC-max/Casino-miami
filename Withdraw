@@ -1,0 +1,36 @@
+<h2 class="text-gradient" style="margin-top:40px">Withdraw</h2>
+<form id="wForm" class="glass" style="margin-top:16px;display:grid;gap:12px;padding:24px">
+  <input name="stars" type="number" min="500" max="50000" placeholder="Stars (500-50000)" required
+    style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+  <select name="method" required style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+    <option value="bank">Bank Transfer</option>
+    <option value="opay">OPay</option>
+    <option value="paystack_transfer">Paystack Transfer</option>
+  </select>
+  <input name="account_number" placeholder="Account number" required
+    style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+  <input name="account_name" placeholder="Account name" required
+    style="padding:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);color:#fff;border-radius:8px">
+  <button class="btn btn-primary" type="submit">Request Withdrawal</button>
+  <div id="wMsg" style="color:var(--muted);font-size:14px"></div>
+</form>
+<script>
+document.getElementById('wForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = {
+    stars: fd.get('stars'),
+    method: fd.get('method'),
+    details: { account_number: fd.get('account_number'), account_name: fd.get('account_name') }
+  };
+  const r = await fetch('/api/wallet/withdraw', {
+    method:'POST', credentials:'include',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
+  });
+  const data = await r.json();
+  document.getElementById('wMsg').textContent = r.ok
+    ? `Requested. Withdrawal ID ${data.withdrawal.id}. Stars held pending payout.`
+    : (data.error || 'Failed');
+  if (r.ok) load();
+});
+</script>
